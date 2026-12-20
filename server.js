@@ -64,6 +64,11 @@ app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"
 
+app.get('/*splat', (req, res) => {
+    res.render('error.ejs', { message: '404 Page Not Found' })
+})
+
+
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`)
 })
