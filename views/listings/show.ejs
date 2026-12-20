@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1><%= listing.streetAddress %></h1>
+        <img class="property-image" src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
+        <p><%= listing.city %> · <%= listing.size %> m²</p>
+        <p class="price">BHD <%= listing.price %></p>
+    </main>
+</body>
+</html>

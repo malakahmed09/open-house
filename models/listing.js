@@ -6,7 +6,7 @@ const listingSchema = new mongoose.Schema({
         required: true, 
         min: 0 
     },
-    strretAdress: {
+    streetAddress: {
         type: String,
         required: true
     }, 
