@@ -12,6 +12,7 @@ const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 
 const authCtrl = require('./controllers/auth')
+const listingsCtrl = require('./controllers/listings')
 const session = require('express-session');
 
 const { MongoStore } = require("connect-mongo");
@@ -60,14 +61,16 @@ app.delete('/auth/sign-out', authCtrl.signOut)
 
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
-// ------------ SERVER LISTENING ------------- //
-// Set the port from environment variable or default to 3000
-const port = process.env.PORT ? process.env.PORT : "3000"
+app.get('/listings' , listingsCtrl.index)
+app.get('/listings/new', listingsCtrl.newForm)
 
 app.get('/*splat', (req, res) => {
     res.render('error.ejs', { message: '404 Page Not Found' })
 })
 
+// ------------ SERVER LISTENING ------------- //
+// Set the port from environment variable or default to 3000
+const port = process.env.PORT ? process.env.PORT : "3000"
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`)
