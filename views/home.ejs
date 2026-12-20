@@ -1,23 +1,15 @@
-<!-- views/home.ejs -->
 <%- include('./partials/head') %>
-  <body>
+<body>
+    <%- include('./partials/nav') %>
 
-    <% if (user) { %>
-    <h1>Welcome to the app, <%= user.username %>!</h1>
+    <main>
+        <% if (user) { %>
+            <h1>Welcome, <%= user.username %>!</h1>
+        <% } else { %>
+            <h1>Welcome to Open House!</h1>
+        <% } %>
 
-    <form action="/auth/sign-out?_method=DELETE" method="POST">
-       <button type="submit">Sign out</button>
-    </form>
-    
-    <p><a href="/dashboard">View dashboard</a></p>
-
-    <% } else { %>
-
-    <h1>Welcome to the app!</h1>
-
-    <a href="/auth/sign-up">Sign up</a>
-    <a href="/auth/sign-in">Sign in</a>
-<% } %>
-
-  </body>
-</html> 
+        <p>Find your next home.</p>
+    </main>
+</body>
+</html>
